@@ -65,7 +65,7 @@ td input[type="checkbox"]:checked + span {
     text-decoration-thickness: 2px;
     text-decoration-color: #000000;
 }
-@media (max-width: 768px) {
+@media (max-width: 800px) {
     table.qwerty thead {
         display: none; /* Başlıq sətrini gizlədirik */
     }
