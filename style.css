@@ -27,7 +27,6 @@ td label {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    user-select: none;
 }
 
 td input[type="checkbox"] {
