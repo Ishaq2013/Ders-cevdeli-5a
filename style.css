@@ -7,6 +7,7 @@ body {
 table {
     border-collapse: collapse collapse;
     border: 3px solid black;
+    overflow-x: auto;
 }
 table > thead > tr > th {
     border: 3px solid black;
@@ -63,4 +64,81 @@ td input[type="checkbox"]:checked + span {
     text-decoration: line-through;
     text-decoration-thickness: 2px;
     text-decoration-color: #000000;
+}
+@media (max-width: 768px) {
+    table.qwerty thead {
+        display: none; /* Başlıq sətrini gizlədirik */
+    }
+
+    table.qwerty,
+    table.qwerty tbody,
+    table.qwerty tr,
+    table.qwerty td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    table.qwerty tr {
+        margin-bottom: 18px;
+        border: 2px solid #ffb300;
+        border-radius: 8px;
+        background-color: #010047;
+        overflow: hidden;
+    }
+
+    /* İlk xana (Saat) kartın başlığı olur */
+    table.qwerty td:first-child {
+        background-color: #ffb300;
+        color: #010047;
+        font-weight: bold;
+        font-size: 1.05rem;
+        text-align: center;
+    }
+
+    /* Digər xanalar (Günlər) */
+    table.qwerty td:not(:first-child) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        padding: 10px 14px;
+        border: none;
+        border-bottom: 1px solid rgba(255, 179, 0, 0.3);
+    }
+
+    table.qwerty td:last-child {
+        border-bottom: none;
+    }
+
+    /* Hər xananın sol tərəfinə günün adını əlavə edirik */
+    table.qwerty td:nth-child(2)::before { content: "Bazar ertəsi:"; font-weight: bold; }
+    table.qwerty td:nth-child(3)::before { content: "Çərşənbə axşamı:"; font-weight: bold; }
+    table.qwerty td:nth-child(4)::before { content: "Çərşənbə:"; font-weight: bold; }
+    table.qwerty td:nth-child(5)::before { content: "Cümə axşamı:"; font-weight: bold; }
+    table.qwerty td:nth-child(6)::before { content: "Cümə:"; font-weight: bold; }
+
+    /* Boş olan dərsləri mobildə gizlətmək üçün (istəyə bağlı) */
+    table.qwerty td:not(:first-child):empty {
+        display: none;
+    }
+
+    div.table-box {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table.qwerty {
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    /* Saat sütununu sola sabitləyir */
+    table.qwerty th:first-child,
+    table.qwerty td:first-child {
+        position: sticky;
+        left: 0;
+        background-color: #010047;
+        z-index: 2;
+    }
 }
